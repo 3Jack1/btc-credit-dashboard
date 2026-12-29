@@ -115,7 +115,7 @@ the 12-week log change. All three are the screen's transforms of the same name.
 | `run_utc / as_of` | when the script ran, and the business day the row describes |
 | `signal / label / tab / book` | identity; `tab` is combo, main, credit or secondary (main rules under their own headers, credit below main, counted with main) or research, `book` is section 1 |
 | `horizon_weeks / condition` | the hold H and the trigger, as tested |
-| `gauge_kind` | which gauge the rule is read on, `pct` or `z` -- the one the sheet shows in its Gauge column. Stated by the rule rather than guessed from the trigger text, which a two-sided rule begins with its buy leg |
+| `gauge_kind` | which gauge the rule is read on, `pct` or `z` -- the one the sheet shows in its Gauge columns. Stated by the rule rather than guessed from the trigger text, which a two-sided rule begins with its buy leg |
 | `trigger_level / trigger_side` | the gauge reading that trips the row's next trade and the side it trips from (`>=` or `<=`), in the gauge's own units: a percentile, a z or a vote count. A two-sided rule shows the line that would change what it holds -- its sell line while long, its buy line otherwise; an overlay its legs' shared line; data rows none. The sheet's Buy / Sell column |
 | `value` | the raw series that day, after scaling, splicing and publication timing |
 | `chg` | after the transform -- the quantity the gauge ranks |
@@ -130,6 +130,9 @@ the 12-week log change. All three are the screen's transforms of the same name.
 | `last_print` | the observation date of the value in use |
 | `stale_days / expected_stale_days` | days since that print, and what is normal for the series |
 | `measurement` | credit-count rows only: the credit state (good N >= +2, middle -1..+1, bad N <= -2) and each rate's 13-week direction and change, e.g. `bad (N -4) | 10Y rising 13w (+0.18)`; the sheet writes it into the user's Measurement column |
+| `gauge_live / band_live / live_print` | the same gauge on the newest data, its band, and that data's date: the sheet's Gauge Live and Band. FOR SHOW ONLY -- a rule read weekly still acts on its own check day, on `pct` / `z` / `value` and `band` above, and nothing reads these back. Equal to the last check's when nothing newer has been published |
+| `gauge_trigger` | the gauge at the reading behind `trigger_date`, kept until the next trigger: the sheet's Gauge Trigger. Where a two-sided rule trades some weeks after its reading, it is that reading's |
+| `trigger_date_perth / hold_until_perth / pending_perth` | the dates above as days in Perth, one day later: a row is traded at its UTC day's close, 8am the next morning there. A hold runs through `hold_until_perth` and ends at 8am the morning after. The sheet counts its Days left to it from today's date in Perth |
 
 `dashboard_history.csv` -- one row per business day, append-only:
 
